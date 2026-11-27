@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="東海大學永續發展方向、THE 評比、研究產出、學院課程與活動的 SDG 分析與發展策略。">
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>THU × SDG 整體發展趨勢</title>
+<title>THU × SDGs 整體發展趨勢</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* 版面：單欄文件式儀表板，頂部篩選列 → 摘要數字 → SDG 長條 → 學年趨勢 → 學院×SDG 熱度表 → 課程清單 */
@@ -433,6 +433,20 @@ footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);paddi
 .claim b{font-size:.92rem}
 .claim small{font-size:.76rem;color:var(--muted)}
 .claim .new{color:var(--accent);font-weight:700}
+
+.ftiles{display:flex!important;flex-direction:column;gap:10px}
+.fgroup{display:grid;grid-template-columns:12em 1fr;gap:12px;align-items:start;border-top:1px solid var(--line);padding-top:10px}
+.fgh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.fgh b{font-size:.95rem}
+.fgh .fgn{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.fgh small{flex-basis:100%;font-size:.76rem;color:var(--muted);line-height:1.5}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+@media (max-width:640px){.fgroup{grid-template-columns:1fr}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.radar-box .rtoggles{display:block;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.radar-box .rtoggles legend{float:left;width:100%;padding:0;margin-bottom:8px}
+.radar-box .rtoggles label{display:inline-grid;width:calc(50% - 16px);margin:0 10px 10px 0;vertical-align:top}
+@media (max-width:480px){.radar-box .rtoggles label{width:100%}}
 </style>
 </head>
 <body>
@@ -452,7 +466,7 @@ footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);paddi
       <path d="M40 262 H280" stroke="var(--chapel)" stroke-width=".8" stroke-dasharray="3 5"/>
     </svg>
     <div class="eyebrow">東海大學 · 113–115 學年</div>
-    <h1>THU × SDG 整體發展趨勢</h1>
+    <h1>THU × SDGs 整體發展趨勢</h1>
     <p class="sub">把各學年課程與學校公開的永續活動、新聞稿放在一起，看每項 SDG 在「教學」與「行動」兩端的投入。一門課或一則活動可對應多項 SDG。</p>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
       <div class="demo real">✓ 課程為 113-1～115-1 學院課程 SDG 標註（不含通識與共同課程，已去除教師姓名）</div>
@@ -461,7 +475,7 @@ footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);paddi
   </header>
 
   <nav class="nav" id="nav" aria-label="頁面導覽">
-    <a href="#direction">永續發展方向</a><a href="#report">永續報告書重點</a><a href="#courses">課程統計</a><a href="#sdg">SDG 分布</a><a href="#research">研究產出</a><a href="#depts">系所教學與研究</a><a href="#news">活動與新聞</a><a href="#strategy">未來發展與策略</a><a href="#verify">資料核對與來源</a>
+    <a href="#direction">永續發展方向</a><a href="#report">永續報告書重點</a><a href="#courses">課程統計</a><a href="#sdg">SDGs 分布</a><a href="#research">研究產出</a><a href="#depts">系所教學與研究</a><a href="#news">活動與新聞</a><a href="#strategy">未來發展與策略</a><a href="#verify">資料核對與來源</a>
   </nav>
 
   <section id="direction">
@@ -469,7 +483,7 @@ footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);paddi
     <p class="vision">教育實現共好未來</p>
     <p class="sub" style="margin-top:0">東海永續年報以經濟、社會、環境三重底線為基礎，訂出三大策略，各有短、中、長期目標。2025 年版把用詞從「綠領人才」「永續轉型」改成「永續人才」「雙軸轉型」，把 AI 數位轉型和永續轉型並列為產學合作的主軸，並新增「AI 治理與數位轉型」為重大議題。</p>
     <div class="pillars" id="pillars"></div>
-    <p class="note">策略、階段目標與用詞引自 2024 年報 p.12 和 2025 年報 p.18。各策略對應的 SDG 是本頁的詮釋（17 項各歸一個策略，定義見「課程統計」的三大策略圖），點 SDG 標籤會跳到「SDG 分布」頁並套用篩選。淨零目標年：國家永續發展獎相關報導寫 2045 年，兩份年報的長期目標只寫「達成校園淨零排放」，沒有寫年份。</p>
+    <p class="note">策略、階段目標與用詞引自 2024 年報 p.12 和 2025 年報 p.18。各策略對應的 SDG 是本頁的詮釋（17 項各歸一個策略，定義見「課程統計」的三大策略圖），點 SDG 標籤會跳到「SDGs 分布」頁並套用篩選。淨零目標年：國家永續發展獎相關報導寫 2045 年，兩份年報的長期目標只寫「達成校園淨零排放」，沒有寫年份。</p>
   </section>
 
   <section id="report">
@@ -539,16 +553,17 @@ footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);paddi
     <h2>哪些目標還有空間</h2>
     <p class="sub" style="margin-top:0">把三種公開證據疊在一起看：本頁收錄的 27 則活動與新聞、THE 影響力評比、年報的代表案例。課程面另外加上 113-1～115-1 的學院課程 SDG 標註（不含通識），格子裡列出 115-1 的課程占比。以下分類與建議是本頁的分析，不是學校的政策。</p>
     <div class="radar-wrap">
-      <div class="radar-box"><svg id="radar" viewBox="0 0 600 600" role="img" aria-label="17 項 SDG 雷達圖"></svg></div>
-      <div class="radar-side">
-        <h3 class="h3" style="margin:0">SDG 雷達圖</h3>
-        <p class="note" id="radarScope"></p>
+      <div class="radar-box">
+        <svg id="radar" viewBox="0 0 600 600" role="img" aria-label="17 項 SDG 雷達圖"></svg>
         <fieldset class="rtoggles"><legend>顯示指標</legend>
           <label for="rAct"><input type="checkbox" id="rAct" checked><i class="sw sw-act"></i>公開活動與新聞<small>真實・以最多的一項為 100</small></label>
           <label for="rThe"><input type="checkbox" id="rThe" checked><i class="sw sw-the"></i>THE 影響力分數<small>真實・原始分數 0–100</small></label>
           <label for="rCrs"><input type="checkbox" id="rCrs" checked><i class="sw sw-crs"></i>課程數<small>教務資料・以最多的一項為 100</small></label>
           <label for="rRes"><input type="checkbox" id="rRes" checked><i class="sw sw-res"></i>研究論文數<small>SciVal 2024–2026・以最多的一項為 100</small></label>
-        </fieldset>
+        </fieldset></div>
+      <div class="radar-side">
+        <h3 class="h3" style="margin:0">SDG 雷達圖</h3>
+        <p class="note" id="radarScope"></p>
         <p class="note">THE 分數用 2026 年參評的 9 項，沒參評的 SDG 沒有分數，所以用圓點、不連成面。SDG 8 只公布區間 63.5–68.3，取中間值 65.9。雷達圖會跟著下方的學年、學期與學院篩選變動。</p>
         <p class="note" id="radarRead"></p>
       </div>
@@ -557,7 +572,7 @@ footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);paddi
     <div class="flegend" id="flegend"></div>
     <p class="callout" id="courseInsight"></p>
     <div class="tiers" id="tiers"></div>
-    <p class="note">「活動」指本頁收錄的公開活動與新聞則數。收錄並不完整，0 則不代表學校沒有相關行動，只代表公開資料中較難看見。「THE」為 2026 年世界排名。點任一格可跳到「SDG 分布」頁並篩選該 SDG。</p>
+    <p class="note">「活動」指本頁收錄的公開活動與新聞則數。收錄並不完整，0 則不代表學校沒有相關行動，只代表公開資料中較難看見。「THE」為 2026 年世界排名。點任一格可跳到「SDGs 分布」頁並篩選該 SDG。</p>
   </section>
 
   <section id="strategy">
@@ -658,7 +673,7 @@ footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);paddi
   <div class="stats" id="stats"></div>
 
   <section id="sdg">
-    <h2>各 SDG 的課程與活動</h2>
+    <h2>各項 SDGs 課程與活動</h2>
     <p class="note">長條是對應課程數，圓點是對應的活動與新聞則數。點選任一 SDG，「活動與新聞」和「課程統計」頁也會一起套用這個篩選。</p>
     <div class="legend-inline"><span><i style="background:var(--muted)"></i>課程數（長條，顏色為 SDG 官方色）</span><span><i style="border-radius:50%;border:2px solid var(--fg);background:var(--surface)"></i>活動／新聞則數</span></div>
     <div class="bars" id="bars"></div>
@@ -967,7 +982,7 @@ footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);paddi
     <div class="chart-box"><table class="vt src">
       <thead><tr><th>資料</th><th>內容與期間</th><th>用在哪些分頁</th><th>處理方式</th></tr></thead>
       <tbody>
-        <tr><td>課程 SDG 標註 Excel（114-2_115-1 課程 SDG 統計，20261020 版）</td><td>113-1～115-1 五個學期逐課資料，附「統計表格」</td><td>課程統計、SDG 分布、系所教學與研究、未來發展與策略、資料核對</td><td>只計學院課程，排除 22 個通識與共同課程單位；113-1 依選課代號去重；中文 SDG 名稱轉成編號；不使用教師姓名</td></tr>
+        <tr><td>課程 SDG 標註 Excel（114-2_115-1 課程 SDG 統計，20261020 版）</td><td>113-1～115-1 五個學期逐課資料，附「統計表格」</td><td>課程統計、SDGs 分布、系所教學與研究、未來發展與策略、資料核對</td><td>只計學院課程，排除 22 個通識與共同課程單位；113-1 依選課代號去重；中文 SDG 名稱轉成編號；不使用教師姓名</td></tr>
         <tr><td>THE 2026 永續影響力評比排名總表（圖片）</td><td>9 項 SDG 的 2025、2026 分數與世界、台灣排名</td><td>永續報告書重點、未來發展與策略</td><td>2025 年 SDG 17 台灣名次與 2025 年報不一致（第 5 與第 4），已依 THE 網站確認為並列第 5</td></tr>
         <tr><td>各學院希望發展的 SDG（圖片，2026-11-09 提供）</td><td>9 個學院各自希望發展的 SDG</td><td>系所教學與研究（學院 SDG 發展目標核對）</td><td>依圖判讀各學院目標 SDG，對照課程標註、研究產出與 THE 排名核對</td></tr>
       </tbody>
@@ -1207,11 +1222,14 @@ function drawFuture(){
   TIERS.forEach(t=>t.items.forEach(i=>tierOf[i.s]=t));
   KEEP.forEach(n=>tierOf[n]={cls:"t-keep",n:"現有強項"});
   const lab={"t-gap":"補強","t-new":"潛力","t-extend":"延伸","t-keep":"強項"};
-  $("ftiles").innerHTML=SDG.map(s=>{const t=tierOf[s.n];
+  const tile=s=>{const t=tierOf[s.n];
     return `<button type="button" class="ftile" style="--c:${s.c}" data-jump="${s.n}" aria-label="SDG ${s.n} ${s.t}：${t.n}">
     <span class="top"><span class="no">${s.n}</span><span class="tier-tag ${t.cls}">${lab[t.cls]}</span></span>
-    <span class="nm">${s.t}</span><span class="sig">活動 ${ac[s.n]}・課程 ${cp[s.n]}%・THE ${THE_SIG[s.n]||"未列"}</span></button>`}).join("");
-  $("flegend").innerHTML=[["t-gap","優先補強"],["t-new","新興潛力"],["t-extend","有實績、可延伸"],["t-keep","現有強項，維持"]].map(([c,n])=>`<span><span class="tier-tag ${c}">${lab[c]}</span> ${n}</span>`).join("");
+    <span class="nm">${s.t}</span><span class="sig">活動 ${ac[s.n]}・課程 ${cp[s.n]}%・THE ${THE_SIG[s.n]||"未列"}</span></button>`};
+  const GRP=[["t-gap","優先補強","課程、活動或研究明顯不足"],["t-new","新興潛力","已有研究或課程基礎，尚未形成亮點"],["t-extend","有實績、可延伸","課程或研究已有實績，可延伸到國際評比"],["t-keep","現有強項，維持","THE 表現佳、公開活動多"]];
+  $("ftiles").innerHTML=GRP.map(([c,n,d])=>{const L=SDG.filter(s=>tierOf[s.n].cls===c);
+    return `<div class="fgroup"><div class="fgh"><span class="tier-tag ${c}">${lab[c]}</span><b>${n}</b><span class="fgn">${L.length} 項</span><small>${d}</small></div><div class="fgrid">${L.map(tile).join("")}</div></div>`}).join("");
+  $("flegend").innerHTML="";
   $("tiers").innerHTML=TIERS.map(t=>`<div class="tier"><h3><span class="tier-tag ${t.cls}">${lab[t.cls]}</span>${t.n}</h3><p>${t.d}</p>
     <div class="fcards">${t.items.map(i=>`<article class="fcard"><div class="hd">${badge(i.s)}<b>${SDG[i.s-1].t}</b></div>
       <dl><div><dt>現況</dt><dd>${i.why}</dd></div>
@@ -1511,7 +1529,7 @@ $("kindTabs").addEventListener("click",e=>{const b=e.target.closest("button");if
 $("q").oninput=e=>{st.q=e.target.value;st.limit=20;drawList(base(false))};
 $("more").onclick=()=>{st.limit+=20;drawList(base(false))};
 drawStrategyCharts();
-const PAGES=[["direction","永續發展方向"],["report","永續報告書重點"],["courses","課程統計"],["sdg","SDG 分布"],["research","研究產出"],["depts","系所教學與研究"],["news","活動與新聞"],["strategy","未來發展與策略"],["verify","資料核對與來源"]];
+const PAGES=[["direction","永續發展方向"],["report","永續報告書重點"],["courses","課程統計"],["sdg","SDGs 分布"],["research","研究產出"],["depts","系所教學與研究"],["news","活動與新聞"],["strategy","未來發展與策略"],["verify","資料核對與來源"]];
 const PAGE_EL={direction:["direction"],report:["report"],courses:["course-sec"],sdg:["stats","sdg","trend-sec","heat-sec"],research:["research-sec"],depts:["dept-sec"],news:["feed-sec"],strategy:["future","strategy"],verify:["verify","sources-sec"]};
 const PAGE_ALIAS={future:"strategy",sources:"verify"};
 const FILTER_ON=new Set(["direction","strategy","sdg","news","courses"]);
