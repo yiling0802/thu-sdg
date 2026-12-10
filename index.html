@@ -4,7 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="東海大學永續發展方向、THE 評比、研究產出、學院課程與活動的 SDG 分析與發展策略。">
-<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+.aifab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:21;display:flex;align-items:center;gap:8px;font:inherit;font-size:.9rem;font-weight:600;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:11px 16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.aifab svg{width:18px;height:18px}
+.aifab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.aipanel{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:min(420px,calc(100vw - 32px));height:min(640px,calc(100vh - 32px));background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.22);display:flex;flex-direction:column;overflow:hidden}
+.aipanel header{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--accent-soft)}
+.aipanel header b{flex:1;font-size:1rem}
+.aipanel header button{all:unset;cursor:pointer;font-size:.82rem;color:var(--muted);padding:4px 6px;border-radius:6px}
+.aipanel header button:hover,.aipanel header button:focus-visible{background:var(--surface);color:var(--fg)}
+.ailog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.aimsg{max-width:92%;padding:9px 12px;border-radius:12px;font-size:.9rem;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.aimsg.u{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.aimsg.a{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.aimsg.a.wait{color:var(--muted)}
+.aimsg.err{align-self:flex-start;background:var(--warn-bg);color:var(--warn-fg)}
+.aihint{font-size:.84rem;color:var(--muted);line-height:1.6}
+.aisugg{display:flex;flex-wrap:wrap;gap:6px}
+.aisugg button{font:inherit;font-size:.8rem;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer;text-align:left}
+.aisugg button:hover{border-color:var(--accent)}
+.aiform{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.aiform textarea{flex:1;font:inherit;font-size:.9rem;resize:none;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--fg);min-height:40px;max-height:120px}
+.aiform button{font:inherit;font-weight:600;font-size:.88rem;color:#fff;background:var(--accent);border:0;border-radius:10px;padding:0 14px;cursor:pointer}
+.aiform button:disabled{opacity:.5;cursor:default}
+.aifoot{font-size:.72rem;color:var(--muted);padding:0 12px 10px;line-height:1.5}
+@media (max-width:640px){.aifab span{display:none}.aifab{padding:12px}}
+</style>
 <title>THU × SDGs 整體發展趨勢</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -1044,6 +1069,13 @@ footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);paddi
 
   <nav class="pager" id="pager" aria-label="上一頁與下一頁"></nav>
 
+  <button type="button" class="aifab" id="aiFab" hidden aria-haspopup="dialog" aria-controls="aiPanel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor"/></svg><span>SDG 問答小幫手</span></button>
+  <section class="aipanel" id="aiPanel" role="dialog" aria-label="SDG 問答小幫手" hidden>
+    <header><b>SDG 問答小幫手</b><button type="button" id="aiClear">清除對話</button><button type="button" id="aiClose" aria-label="關閉">關閉 ✕</button></header>
+    <div class="ailog" id="aiLog" aria-live="polite"></div>
+    <form class="aiform" id="aiForm"><textarea id="aiQ" rows="2" placeholder="輸入問題，例如：哪個學院的 SDG 13 課程最多？" aria-label="輸入問題"></textarea><button type="submit" id="aiSend">送出</button></form>
+    <p class="aifoot">回答由 Claude 依本頁資料產生，可能有誤，重要數字請以頁面與原始資料為準。</p>
+  </section>
   <button type="button" class="totop" id="toTop" hidden aria-label="回到最上方"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3 3 8.5h3.2V13h3.6V8.5H13z" fill="currentColor"/></svg><span>回到最上方</span></button>
 
   <footer>永續方向與報告書數字引自東海大學 2024、2025 永續年報（附頁碼）；課程資料取自東海大學 113-1～115-1 課程 SDG 標註，只計學院開設課程（不含通識與共同課程），已移除教師姓名，113-1 依選課代號去除重複列，學院歸屬為本頁整理；活動與新聞整理自東海大學永續發展暨校務研究處網站及各媒體公開報導（擷取至 2026 年 10 月），已移除個人姓名，SDG 標註為本頁依內容判讀，原文有標示者從原文。實際資料請以學校公告為準。SDG 色彩依聯合國官方配色。頁首線稿與背景菱格取自路思義教堂的雙曲面造型與菱形琉璃瓦意象，為本頁自繪。</footer>
@@ -1553,6 +1585,77 @@ route();
   const upd=()=>{b.hidden=window.scrollY<600};
   window.addEventListener("scroll",upd,{passive:true});upd();
   b.addEventListener("click",()=>{window.scrollTo({top:0,behavior:rm.matches?"auto":"smooth"});const h=document.querySelector("h1");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}});
+})();
+
+(async()=>{
+  const sample=await claude.use("sample").catch(()=>null);
+  if(!sample) return;
+  const fab=$("aiFab"),panel=$("aiPanel"),log=$("aiLog"),form=$("aiForm"),q=$("aiQ"),send=$("aiSend");
+  fab.hidden=false;
+  const SYS=`你是東海大學「THU × SDGs 整體發展趨勢」網頁的問答助理，讀者多為校內同仁與主管。
+規則：
+1. 只用繁體中文回答，語氣專業、簡潔；用純文字，不要用 Markdown 符號（不要 **、#、表格），需要列點時用「・」或數字。
+2. 只根據這個網頁的資料回答。先用工具查資料：read_page 讀分頁內容，course_stats 算課程數，dept_stats 查系所資料。不要憑印象回答數字。
+3. 網頁沒有的資料，直接說「本頁沒有這項資料」，並建議可查詢的來源；不要編造。
+4. 不提供、也不推測任何教師、作者或個人資料。
+5. 提到建議或策略時，說明那是本頁的分析建議，不是學校政策。
+6. 回答控制在 300 字以內，除非使用者要求詳細說明；引用數字時註明是哪個分頁或哪一學期。
+統計口徑：課程資料為 113-1～115-1 學院課程（不含通識與共同課程）；研究資料來自 SciVal 與 Scopus（2026-11-09 擷取）；THE 為 2025、2026 影響力排名。`;
+  const PAGE_IDS=Object.fromEntries(PAGES);
+  const tools=[
+    {name:"read_page",description:"讀取網頁某個分頁的文字內容。可用的分頁："+PAGES.map(([k,n])=>k+"（"+n+"）").join("、"),
+     inputSchema:{type:"object",properties:{page:{type:"string",enum:PAGES.map(p=>p[0])}},required:["page"]},
+     execute:({page})=>{const ids=PAGE_EL[page];if(!ids) throw new Error("沒有這個分頁");
+       const t=ids.map(id=>{const el=$(id);return el?el.textContent:""}).join("\n").replace(/[ \t]+/g," ").replace(/\n\s*\n+/g,"\n").trim();
+       return {page:PAGE_IDS[page],text:t.slice(0,14000),truncated:t.length>14000}}},
+    {name:"course_stats",description:"計算 113-1～115-1 學院課程（不含通識）的 SDG 課程數。可指定 sdg（1–17）、college（學院全名）、semester（113-1、113-2、114-1、114-2、115-1）。回傳各學期課程總數與對應該 SDG 的課程數。",
+     inputSchema:{type:"object",properties:{sdg:{type:"integer",minimum:1,maximum:17},college:{type:"string",enum:COLLEGES},semester:{type:"string",enum:SEMS.map(m=>m[0])}}},
+     execute:({sdg,college,semester})=>{let L=COURSES;if(college)L=L.filter(c=>c.col===college);
+       const out=SEMS.filter(m=>!semester||m[0]===semester).map(([lab],i0)=>{const si=SEMS.findIndex(m=>m[0]===lab);const S=L.filter(c=>c.si===si);
+         const r={semester:lab,sdg_courses_total:S.length};
+         if(sdg){const n=S.filter(c=>c.sdg.includes(sdg)).length;r["sdg"+sdg+"_courses"]=n;r.share_pct=S.length?+(n/S.length*100).toFixed(1):0}
+         else{const cnt=countBy(S);r.by_sdg=Object.fromEntries(SDG.map(x=>[x.n,cnt[x.n]||0]))}
+         return r});
+       return {college:college||"全部學院",rows:out}}},
+    {name:"dept_stats",description:"查 36 個系所的教學與研究資料：五學期 SDG 課程門次、113-1 與 115-1 門次、環境類 SDG 占比、平均標註數、前三大 SDG、Scopus 2024–2026 論文數（估計值）、四象限類型。可指定 dept（例如 化材系）。",
+     inputSchema:{type:"object",properties:{dept:{type:"string"}}},
+     execute:({dept})=>{const {R}=deptRows();const Q={both:"教學研究雙強",teach:"教學帶動型",res:"研究帶動型",dev:"待發展型"};
+       const L=R.filter(r=>!dept||r.g===dept||r.g.startsWith(dept.replace(/系$|學系$/,""))).map(r=>({dept:r.g,college:r.col,sdg_courses_5sem:r.tot,"113-1":r.s1,"115-1":r.s5,env_pct:+r.env.toFixed(1),avg_sdgs:+r.avg.toFixed(2),top3_sdg:r.top.map(t=>t[0]),scopus_papers:r.pap,type:Q[r.q]}));
+       if(!L.length) throw new Error("找不到這個系所");return L}}
+  ];
+  let hist=[],busy=false,ctrl=null;
+  const SUGG=["東海哪些 SDG 是 THE 台灣第一？","哪些 SDG 最需要補強？為什麼？","工學院的 SDG 7 課程有多少？","資工系的教學與研究情形如何？","國際學院的 SDG 目標核對結果是什麼？"];
+  const add=(cls,text)=>{const d=document.createElement("div");d.className="aimsg "+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+  const intro=()=>{log.replaceChildren();const p=document.createElement("p");p.className="aihint";p.textContent="可以詢問本頁的排名、課程、研究、系所與發展策略。例如：";log.appendChild(p);
+    const w=document.createElement("div");w.className="aisugg";SUGG.forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>ask(t);w.appendChild(b)});log.appendChild(w)};
+  intro();
+  const open=()=>{panel.hidden=false;fab.hidden=true;q.focus()};
+  const close=()=>{panel.hidden=true;fab.hidden=false;fab.focus()};
+  fab.onclick=open;$("aiClose").onclick=close;
+  panel.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+  $("aiClear").onclick=()=>{if(ctrl)ctrl.abort();hist=[];intro()};
+  async function ask(text){
+    text=(text||"").trim();if(!text||busy)return;
+    busy=true;send.disabled=true;q.value="";
+    if(!hist.length){const h=log.querySelector(".aisugg");if(h)log.replaceChildren()}
+    add("u",text);const out=add("a wait","查詢中…");
+    hist.push({role:"user",content:text});
+    const msgs=hist.map((m,i)=>i===0?{role:"user",content:SYS+"\n\n使用者問題："+m.content}:m);
+    ctrl=new AbortController();
+    try{
+      const r=await sample(msgs,{tools,signal:ctrl.signal,cache:false,modelTier:"default",onText:({text:t})=>{if(t){out.classList.remove("wait");out.textContent=t;log.scrollTop=log.scrollHeight}}});
+      out.classList.remove("wait");out.textContent=r.text||"（沒有取得回答）";
+      hist.push({role:"assistant",content:r.text||""});
+    }catch(e){
+      out.remove();hist.pop();
+      if(e&&e.code==="not_granted"){add("err","需要先允許此頁面使用 Claude 才能問答。");}
+      else if(e&&e.code==="rate_limited"){add("err","目前使用次數較多，請稍候再試。");}
+      else if(e&&e.name==="AbortError"){}
+      else add("err","查詢時發生問題，請稍後再試。");
+    }finally{busy=false;send.disabled=false;ctrl=null;q.focus()}
+  }
+  form.onsubmit=e=>{e.preventDefault();ask(q.value)};
+  q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(q.value)}});
 })();
 </script>
 </body>
