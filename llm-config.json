@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "base": "https://api.ithu.tw/v1",
+  "model": "vibe",
+  "salt": "jWnW6G4EwkjlIdd/ZYHV6g==",
+  "iv": "WDmCmGF88CkQyyec",
+  "ct": "aQuzkuCFU5dR6Y0r/Iq3clokBherFMAiPYrzkqu4RBm1WTkfqepkpmU=",
+  "iter": 600000
+}

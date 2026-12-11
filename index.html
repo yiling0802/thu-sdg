@@ -1588,10 +1588,68 @@ route();
 })();
 
 (async()=>{
-  const sample=await claude.use("sample").catch(()=>null);
-  if(!sample) return;
+  let sample=window.claude?await claude.use("sample").catch(()=>null):null,SCHOOL=false;
+  if(!sample){sample=await loadSchool();SCHOOL=!!sample;if(!sample) return}
   const fab=$("aiFab"),panel=$("aiPanel"),log=$("aiLog"),form=$("aiForm"),q=$("aiQ"),send=$("aiSend");
   fab.hidden=false;
+  if(SCHOOL){const ft=panel.querySelector(".aifoot");if(ft)ft.textContent="回答由學校 LLM 服務依本頁資料產生，可能有誤，重要數字請以頁面與原始資料為準。第一次提問需輸入密碼解鎖。"}
+  /* ---- 學校 LLM（OpenAI 相容）：金鑰以密碼加密存放，輸入密碼後才在瀏覽器內解開 ---- */
+  let KEY=null;
+  const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  async function decryptKey(c,pw){
+    const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+    const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:ub(c.salt),iterations:c.iter,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+    const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(c.iv)},k,ub(c.ct));
+    return new TextDecoder().decode(pt);
+  }
+  function askUnlock(cfg){
+    return new Promise((res,rej)=>{
+      const w=document.createElement("form");w.className="aimsg a";
+      const p=document.createElement("div");p.textContent="請輸入密碼解鎖小幫手：";
+      const i=document.createElement("input");i.type="password";i.autocomplete="off";i.setAttribute("aria-label","密碼");i.style.cssText="width:100%;box-sizing:border-box;margin:8px 0;padding:7px 9px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)";
+      const m=document.createElement("div");m.style.cssText="color:var(--warn-fg);font-size:.82rem;min-height:1.2em";
+      const ok=document.createElement("button");ok.type="submit";ok.textContent="解鎖";ok.style.cssText="font:inherit;font-weight:600;color:#fff;background:var(--accent);border:0;border-radius:8px;padding:6px 14px;cursor:pointer;margin-right:8px";
+      const no=document.createElement("button");no.type="button";no.textContent="取消";no.style.cssText="font:inherit;background:none;border:0;color:var(--muted);cursor:pointer";
+      w.append(p,i,m,ok,no);log.appendChild(w);log.scrollTop=log.scrollHeight;i.focus();
+      no.onclick=()=>{w.remove();rej({code:"cancelled"})};
+      w.onsubmit=async e=>{e.preventDefault();if(!i.value)return;ok.disabled=true;m.textContent="解鎖中…";
+        try{const k=await decryptKey(cfg,i.value);w.remove();res(k)}
+        catch(_){m.textContent="密碼不正確，請再試一次。";ok.disabled=false;i.select()}};
+    });
+  }
+  async function loadSchool(){
+    try{
+      const r=await fetch("llm-config.json",{cache:"no-cache"});if(!r.ok)return null;
+      const cfg=await r.json();
+      if(!cfg||!cfg.base||!cfg.model||!cfg.salt||!cfg.iv||!cfg.ct||!cfg.iter||!window.crypto||!crypto.subtle)return null;
+      return async function(msgs,{tools=[],signal}={}){
+        if(!KEY)KEY=await askUnlock(cfg);
+        const oa=tools.map(t=>({type:"function",function:{name:t.name,description:t.description,parameters:t.inputSchema||{type:"object",properties:{}}}}));
+        const m=msgs.map(x=>({role:x.role,content:x.content}));
+        for(let round=0;round<6;round++){
+          const body={model:cfg.model,messages:m,temperature:0.2};
+          if(oa.length&&round<5)body.tools=oa;
+          const r=await fetch(cfg.base.replace(/\/+$/,"")+"/chat/completions",{method:"POST",signal,headers:{"Content-Type":"application/json","Authorization":"Bearer "+KEY},body:JSON.stringify(body)});
+          if(r.status===401||r.status===403){KEY=null;throw {code:"auth"}}
+          if(r.status===429)throw {code:"rate_limited"};
+          if(!r.ok)throw {code:"upstream_error"};
+          const j=await r.json(),msg=j.choices&&j.choices[0]&&j.choices[0].message;
+          if(!msg)throw {code:"upstream_error"};
+          const calls=msg.tool_calls;
+          if(!calls||!calls.length)return {text:(msg.content||"").trim()};
+          m.push({role:"assistant",content:msg.content||"",tool_calls:calls});
+          for(const c of calls){
+            let out;
+            try{const t=tools.find(x=>x.name===c.function.name);if(!t)throw new Error("沒有這個工具");
+              out=await t.execute(JSON.parse(c.function.arguments||"{}"),{signal});out=typeof out==="string"?out:JSON.stringify(out)}
+            catch(e){out="Error: "+(e&&e.message||e)}
+            m.push({role:"tool",tool_call_id:c.id,content:String(out).slice(0,30000)});
+          }
+        }
+        return {text:""};
+      };
+    }catch(_){return null}
+  }
   const SYS=`你是東海大學「THU × SDGs 整體發展趨勢」網頁的問答助理，讀者多為校內同仁與主管。
 規則：
 1. 只用繁體中文回答，語氣專業、簡潔；用純文字，不要用 Markdown 符號（不要 **、#、表格），需要列點時用「・」或數字。
@@ -1650,6 +1708,8 @@ route();
       out.remove();hist.pop();
       if(e&&e.code==="not_granted"){add("err","需要先允許此頁面使用 Claude 才能問答。");}
       else if(e&&e.code==="rate_limited"){add("err","目前使用次數較多，請稍候再試。");}
+      else if(e&&e.code==="cancelled"){}
+      else if(e&&e.code==="auth"){add("err","學校服務拒絕了這組金鑰（可能已失效），請聯絡網站管理者。");}
       else if(e&&e.name==="AbortError"){}
       else add("err","查詢時發生問題，請稍後再試。");
     }finally{busy=false;send.disabled=false;ctrl=null;q.focus()}
